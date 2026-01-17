@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Platform Control</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="fas fa-bolt"></i> EventEngine
+            </div>
+
+            <div class="menu-label">Menu</div>
+            <ul class="menu">
+                <li class="active" onclick="switchTab('dashboard')">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </li>
+                <li onclick="switchTab('guide')">
+                    <i class="fas fa-book"></i> User Guide
+                </li>
+            </ul>
+
+            <div class="menu-label">Quick Templates</div>
+            <div class="template-list">
+                <button class="template-btn" onclick="applyTemplate('signup')">
+                    <i class="fas fa-user-plus"></i> User Signup
+                </button>
+                <button class="template-btn" onclick="applyTemplate('payment')">
+                    <i class="fas fa-credit-card"></i> Payment
+                </button>
+                <button class="template-btn" onclick="applyTemplate('alert')">
+                    <i class="fas fa-exclamation-triangle"></i> System Alert
+                </button>
+            </div>
+
+            <div class="connection-status">
+                <div class="status-indicator" id="statusDot"></div>
+                <span id="connectionText">Connecting...</span>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+
+            <!-- VIEW: DASHBOARD -->
+            <div id="view-dashboard" class="view-section active">
+                <header class="top-bar">
+                    <h2>Mission Control</h2>
+                    <div class="actions">
+                        <button class="btn-secondary" onclick="clearLog()">
+                            <i class="fas fa-trash"></i> Clear Logs
+                        </button>
+                    </div>
+                </header>
+
+                <div class="grid-layout">
+                    <!-- Publisher Card -->
+                    <div class="card publisher-card">
+                        <h3><i class="fas fa-paper-plane"></i> Publish Event</h3>
+                        <form id="publishForm">
+                            <div class="form-group">
+                                <label>Event Name</label>
+                                <input type="text" id="eventName" placeholder="e.g. user_signup" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Payload (JSON)</label>
+                                <textarea id="eventData" rows="6">{}</textarea>
+                            </div>
+                            <button type="submit" id="publishBtn" class="btn-primary">
+                                <span>Publish Event</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Live Stream -->
+                    <div class="card feed-card">
+                        <h3><i class="fas fa-satellite-dish"></i> Live Event Stream</h3>
+                        <div class="console-window" id="eventLog">
+                            <!-- Logs go here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: GUIDE -->
+            <div id="view-guide" class="view-section">
+                <header class="top-bar">
+                    <h2>How to Use This Frontend</h2>
+                </header>
+                <div class="guide-content">
+                    <div class="guide-step">
+                        <div class="step-number">1</div>
+                        <div class="step-info">
+                            <h4>Select a Template</h4>
+                            <p>Look at the <strong>Quick Templates</strong> in the sidebar. Click on "User Signup" or
+                                "Payment". This will automatically fill the form for you with correct data.</p>
+                        </div>
+                    </div>
+                    <div class="guide-step">
+                        <div class="step-number">2</div>
+                        <div class="step-info">
+                            <h4>Publish the Event</h4>
+                            <p>Click the big blue <strong>Publish Event</strong> button. This sends your data to the
+                                Python Backend API.</p>
+                        </div>
+                    </div>
+                    <div class="guide-step">
+                        <div class="step-number">3</div>
+                        <div class="step-info">
+                            <h4>Watch the Reaction</h4>
+                            <p>Observe the <strong>Live Event Stream</strong> on the right. You will see:</p>
+                            <ul>
+                                <li>The raw event appearing immediately.</li>
+                                <li>The <strong>Logger Service</strong> picking it up.</li>
+                                <li>The <strong>Analytics Service</strong> counting it.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>
